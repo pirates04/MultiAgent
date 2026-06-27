@@ -1,0 +1,13 @@
+stages:
+  generate_dataset:
+    cmd: python -m multi_agent_research_assistant.finetuning.dataset
+    deps:
+      - data/uploads
+    outs:
+      - data/finetuning/dataset.json
+  train:
+    cmd: python -m multi_agent_research_assistant.finetuning.train
+    deps:
+      - data/finetuning/dataset.json
+    outs:
+      - data/finetuning/results/adapter_config.json

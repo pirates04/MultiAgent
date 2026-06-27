@@ -1,0 +1,30 @@
+llm:
+  model_name: "gpt-4o-mini"
+  temperature: 0.2
+  max_tokens: 2000
+
+vectorstore:
+  provider: "faiss"
+  embedding_model: "sentence-transformers/all-MiniLM-L6-v2"
+  chunk_size: 500
+  chunk_overlap: 50
+  persist_directory: "data/vectorstore"
+
+search:
+  max_results: 5
+  engine: "duckduckgo"
+
+memory:
+  redis_url: "redis://localhost:6379/0"
+  short_term_limit: 10
+
+finetuning:
+  base_model: "mistralai/Mistral-7B-v0.1"
+  dataset_path: "data/finetuning/dataset.json"
+  output_dir: "data/finetuning/results"
+  lora_r: 8
+  lora_alpha: 16
+  lora_dropout: 0.05
+  batch_size: 4
+  epochs: 3
+  learning_rate: 2e-4
